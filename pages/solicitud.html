@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postulación de Adopción - PawRescue</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="../index.html" class="logo">🐾 Paw<span>Rescue</span></a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="reportar.html">Reportar Extravío</a></li>
+                <li><a href="adopcion.html">Adopciones</a></li>
+                <li><a href="admin.html">Panel Admin</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-box">
+            <h2 style="color:var(--primary); margin-bottom: 0.5rem; text-align: center;">📝 Formulario de Postulación de Adopción</h2>
+            <p style="text-align: center; color: var(--gray); font-size: 0.95rem; margin-bottom: 1.5rem;">Queremos asegurarnos de que la mascota llegue al hogar adecuado.</p>
+
+            <form id="form-solicitud">
+                <div class="form-group">
+                    <label for="mascota_nombre">Mascota Seleccionada</label>
+                    <input type="text" id="mascota_nombre" class="form-control" readonly style="background-color: #F3F4F6; font-weight: bold;">
+                </div>
+
+                <div class="form-group">
+                    <label for="adoptante_nombre">Nombre Completo del Adoptante *</label>
+                    <input type="text" id="adoptante_nombre" class="form-control" placeholder="Nombres y apellidos completos" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="adoptante_email">Correo Electrónico *</label>
+                        <input type="email" id="adoptante_email" class="form-control" placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adoptante_tel">Teléfono de Contacto *</label>
+                        <input type="tel" id="adoptante_tel" class="form-control" placeholder="310 123 4567" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo_vivienda">Tipo de Vivienda *</label>
+                    <select id="tipo_vivienda" class="form-control" required>
+                        <option value="Casa con patio">Casa con patio cerrado</option>
+                        <option value="Apartamento propio">Apartamento propio</option>
+                        <option value="Apartamento en arriendo">Apartamento en arriendo (con permiso de mascotas)</option>
+                        <option value="Finca o zona campestre">Finca o zona campestre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="justificacion">¿Por qué deseas adoptar y cómo garantizarás su bienestar? *</label>
+                    <textarea id="justificacion" class="form-control" rows="3" placeholder="Contamos con espacio, solvencia para su alimentación y veterinaria, y tiempo libre..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="acepto_seguimiento" required> Acepto visitas periódicas de seguimiento y envío de fotos por parte del refugio.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; font-size: 1.1rem; margin-top: 1rem;">🐾 Radicar Solicitud Formal</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>PawRescue</strong> · SENA ADSO Ficha 3466034 · Julieth Alejandra Armero Molina</p>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script>
+        // Cargar nombre de mascota por URL query param
+        const urlParams = new URLSearchParams(window.location.search);
+        const nombreParam = urlParams.get('nombre') || 'Mascota en adopción';
+        document.getElementById('mascota_nombre').value = nombreParam;
+
+        document.getElementById('form-solicitud').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const solicitud = {
+                mascota: document.getElementById('mascota_nombre').value,
+                adoptante: document.getElementById('adoptante_nombre').value,
+                email: document.getElementById('adoptante_email').value,
+                telefono: document.getElementById('adoptante_tel').value,
+                vivienda: document.getElementById('tipo_vivienda').value,
+                justificacion: document.getElementById('justificacion').value
+            };
+            submitAdopcion(solicitud);
+            window.location.href = 'adopcion.html';
+        });
+    </script>
+</body>
+</html>

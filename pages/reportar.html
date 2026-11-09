@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar Mascota - PawRescue</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="../index.html" class="logo">🐾 Paw<span>Rescue</span></a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="reportar.html" class="active">Reportar Extravío</a></li>
+                <li><a href="adopcion.html">Adopciones</a></li>
+                <li><a href="admin.html">Panel Admin</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-box">
+            <h2 style="color:var(--primary); margin-bottom: 0.5rem; text-align: center;">🚨 Reportar Mascota Extraviada o Avistada</h2>
+            <p style="text-align: center; color: var(--gray); font-size: 0.95rem; margin-bottom: 1.5rem;">Diligencia este formulario para alertar a los rescatistas y vecinos en tiempo real.</p>
+
+            <form id="form-reporte">
+                <div class="form-group">
+                    <label for="tipo">Tipo de Reporte *</label>
+                    <select id="tipo" class="form-control" required>
+                        <option value="Extraviada">Mi mascota se perdió (Extraviada)</option>
+                        <option value="Avistada">Vi una mascota sola en la calle (Avistada)</option>
+                        <option value="Rescatada">Rescaté una mascota y busco a su dueño</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre de la Mascota *</label>
+                    <input type="text" id="nombre" class="form-control" placeholder="Ej: Max, Luna o 'Desconocido si no tiene placa'" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="especie">Especie *</label>
+                        <select id="especie" class="form-control" required>
+                            <option value="Canino">Canino (Perro)</option>
+                            <option value="Felino">Felino (Gato)</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="raza">Raza / Color *</label>
+                        <input type="text" id="raza" class="form-control" placeholder="Ej: Criollo café con blanco" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="direccion">Lugar o Sector del Extravío / Avistamiento *</label>
+                    <input type="text" id="direccion" class="form-control" placeholder="Ej: Barrio Granada / Parque de la Vida" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción y Marcas Particulares *</label>
+                    <textarea id="descripcion" class="form-control" rows="3" placeholder="Llevaba collar azul, cola corta, cicatriz en pata trasera..." required></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="contacto">Teléfono Móvil de Contacto *</label>
+                        <input type="tel" id="contacto" class="form-control" placeholder="312 345 6789" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recompensa">Recompensa (Opcional)</label>
+                        <input type="text" id="recompensa" class="form-control" placeholder="Ej: $100.000 COP">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="foto">URL de Fotografía de la Mascota</label>
+                    <input type="url" id="foto" class="form-control" placeholder="https://images.unsplash.com/..." value="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; font-size: 1.1rem; margin-top: 1rem;">📢 Publicar Alerta Inmediata</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>PawRescue</strong> · SENA ADSO Ficha 3466034 · Julieth Alejandra Armero Molina</p>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script>
+        document.getElementById('form-reporte').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nuevo = {
+                tipo: document.getElementById('tipo').value,
+                nombre: document.getElementById('nombre').value,
+                especie: document.getElementById('especie').value,
+                raza: document.getElementById('raza').value,
+                direccion: document.getElementById('direccion').value,
+                descripcion: document.getElementById('descripcion').value,
+                contacto: document.getElementById('contacto').value,
+                recompensa: document.getElementById('recompensa').value || 'Sin recompensa',
+                foto: document.getElementById('foto').value
+            };
+            saveReporte(nuevo);
+            alert('¡Alerta publicada exitosamente! Será visible en el mapa y la comunidad.');
+            window.location.href = '../index.html';
+        });
+    </script>
+</body>
+</html>

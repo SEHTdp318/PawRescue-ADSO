@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawRescue - Red Comunitaria de Mascotas Perdidas y Adopción</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navegación -->
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                🐾 Paw<span>Rescue</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="pages/reportar.html">Reportar Extravío</a></li>
+                <li><a href="pages/adopcion.html">Adopciones</a></li>
+                <li><a href="pages/admin.html">Panel Admin</a></li>
+                <li><a href="pages/reportar.html" class="btn btn-secondary">¡Perdí a mi mascota!</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Uniendo Vecindarios para Salvar Vidas</h1>
+        <p>Plataforma colaborativa para la localización inmediata de mascotas extraviadas, reporte de avistamientos callejeros y adopción responsable en Armenia y el Quindío.</p>
+        <div class="hero-actions">
+            <a href="pages/reportar.html" class="btn btn-danger">🚨 Publicar Alerta de Extravío</a>
+            <a href="pages/adopcion.html" class="btn btn-primary">🏠 Quiero Adoptar</a>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <div class="section-title">
+            <h2>📢 Alertas Recientes en la Comunidad</h2>
+            <a href="pages/reportar.html" class="btn btn-primary" style="font-size: 0.9rem;">+ Crear Reporte</a>
+        </div>
+
+        <div id="reportes-grid" class="grid">
+            <!-- Renderizado dinámico desde app.js -->
+        </div>
+
+        <div class="section-title" style="margin-top: 3.5rem;">
+            <h2>🐶 En Busca de un Hogar Amoroso</h2>
+            <a href="pages/adopcion.html" class="btn btn-primary" style="font-size: 0.9rem;">Ver Todos</a>
+        </div>
+
+        <div id="adopciones-grid" class="grid">
+            <!-- Renderizado dinámico desde app.js -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>PawRescue</strong> · Proyecto Formativo SENA ADSO - Ficha 3466034</p>
+        <p>Desarrollado por: <strong>Julieth Alejandra Armero Molina</strong> · Regional Quindío</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.7;">Arquitectura en Capas Limpias con Persistencia Relacional y Georreferenciación Comunitaria</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - PawRescue</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: var(--card-shadow);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        .admin-table th, .admin-table td {
+            padding: 0.9rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        .admin-table th {
+            background-color: var(--primary);
+            color: #fff;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid var(--primary);
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="../index.html" class="logo">🐾 Paw<span>Rescue</span> <span style="font-size: 0.8rem; background: var(--secondary); color:#fff; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">ADMIN</span></a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="reportar.html">Reportar Extravío</a></li>
+                <li><a href="adopcion.html">Adopciones</a></li>
+                <li><a href="admin.html" class="active">Panel Admin</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="section-title">
+            <h2>📊 Panel de Control y Auditoría del Sistema</h2>
+            <button onclick="resetDatos()" class="btn btn-danger" style="font-size: 0.85rem;">Restablecer Datos Demo</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+            <div class="stat-card">
+                <div id="stat-reportes" class="stat-num">0</div>
+                <p style="color:var(--gray); font-weight: 600;">Alertas de Extravío</p>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--secondary);">
+                <div id="stat-adopciones" class="stat-num">0</div>
+                <p style="color:var(--gray); font-weight: 600;">En Adopción</p>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--success);">
+                <div id="stat-solicitudes" class="stat-num">0</div>
+                <p style="color:var(--gray); font-weight: 600;">Solicitudes Radicadas</p>
+            </div>
+        </div>
+
+        <h3 style="color: var(--primary); margin-bottom: 0.5rem;">🚨 Registro Maestro de Alertas Comunitarias</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Mascota</th>
+                    <th>Especie / Raza</th>
+                    <th>Ubicación</th>
+                    <th>Contacto</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="admin-reportes-tbody">
+                <!-- Dinámico -->
+            </tbody>
+        </table>
+
+        <h3 style="color: var(--primary); margin-top: 2.5rem; margin-bottom: 0.5rem;">📝 Postulaciones de Adopción Recibidas</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Mascota</th>
+                    <th>Postulante</th>
+                    <th>Contacto</th>
+                    <th>Vivienda</th>
+                    <th>Justificación</th>
+                </tr>
+            </thead>
+            <tbody id="admin-solicitudes-tbody">
+                <!-- Dinámico -->
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p><strong>PawRescue</strong> · Sistema de Gestión y Auditoría SENA ADSO Ficha 3466034</p>
+        <p>Julieth Alejandra Armero Molina · Regional Quindío</p>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script>
+        function loadAdmin() {
+            const reportes = getReportes();
+            const adopciones = getAdopciones();
+            const solicitudes = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADOPCIONES + '_solicitudes') || '[]');
+
+            document.getElementById('stat-reportes').innerText = reportes.length;
+            document.getElementById('stat-adopciones').innerText = adopciones.length;
+            document.getElementById('stat-solicitudes').innerText = solicitudes.length;
+
+            // Renderizar tabla reportes
+            const repBody = document.getElementById('admin-reportes-tbody');
+            repBody.innerHTML = '';
+            reportes.forEach((r, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><span class="badge ${r.tipo === 'Extraviada' ? 'badge-lost' : 'badge-found'}">${r.tipo}</span></td>
+                    <td><strong>${r.nombre}</strong></td>
+                    <td>${r.especie} - ${r.raza}</td>
+                    <td>${r.direccion}</td>
+                    <td>${r.contacto}</td>
+                    <td><button onclick="eliminarReporte(${idx})" style="background:none; border:none; color:var(--danger); cursor:pointer; font-weight:bold;">Eliminar</button></td>
+                `;
+                repBody.appendChild(tr);
+            });
+
+            // Renderizar solicitudes
+            const solBody = document.getElementById('admin-solicitudes-tbody');
+            solBody.innerHTML = '';
+            if (solicitudes.length === 0) {
+                solBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--gray);">No hay solicitudes radicadas aún.</td></tr>';
+            } else {
+                solicitudes.forEach(s => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${s.fecha}</td>
+                        <td><strong>${s.mascota}</strong></td>
+                        <td>${s.adoptante}</td>
+                        <td>${s.email} | ${s.telefono}</td>
+                        <td>${s.vivienda}</td>
+                        <td style="font-size:0.8rem;">${s.justificacion}</td>
+                    `;
+                    solBody.appendChild(tr);
+                });
+            }
+        }
+
+        function eliminarReporte(idx) {
+            if (confirm('¿Deseas marcar o eliminar este reporte?')) {
+                const reportes = getReportes();
+                reportes.splice(idx, 1);
+                localStorage.setItem(STORAGE_KEYS.REPORTES, JSON.stringify(reportes));
+                loadAdmin();
+            }
+        }
+
+        function resetDatos() {
+            if (confirm('¿Restablecer datos originales de prueba?')) {
+                localStorage.removeItem(STORAGE_KEYS.REPORTES);
+                localStorage.removeItem(STORAGE_KEYS.ADOPCIONES);
+                localStorage.removeItem(STORAGE_KEYS.ADOPCIONES + '_solicitudes');
+                initStorage();
+                loadAdmin();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAdmin);
+    </script>
+</body>
+</html>
